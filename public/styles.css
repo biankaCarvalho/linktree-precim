@@ -80,9 +80,9 @@ body {
   transition: background 160ms ease, transform 120ms ease;
 }
 
-.icon-btn svg {
-  width: 17px;
-  height: 17px;
+.icon-btn i {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .icon-btn:active {
@@ -199,9 +199,9 @@ body {
   flex-shrink: 0;
 }
 
-.link-icon svg {
-  width: 20px;
-  height: 20px;
+.link-icon i {
+  font-size: 1.2rem;
+  line-height: 1;
 }
 
 .link-text {
@@ -232,9 +232,9 @@ body {
   flex-shrink: 0;
 }
 
-.link-chevron svg {
-  width: 18px;
-  height: 18px;
+.link-chevron i {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 /* Rodapé */
@@ -266,9 +266,9 @@ body {
   border-radius: 8px;
 }
 
-.social-link svg {
-  width: 16px;
-  height: 16px;
+.social-link i {
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .social-sep {
