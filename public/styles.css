@@ -1,0 +1,354 @@
+:root {
+  --brand-green: #015c16;
+  --brand-green-dark: #013d0f;
+  --brand-emerald: #00a859;
+  --brand-emerald-hover: #00914c;
+  --brand-gold: #f5c518;
+
+  --bg-page: #015c16;
+  --bg-surface: #ffffff;
+  --text-main: #111b14;
+  --text-muted: #526357;
+  --border-light: rgba(255, 255, 255, 0.16);
+
+  --radius-md: 14px;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.12), 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile-first full-bleed shell */
+.shell {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--brand-green) 0%, var(--brand-green-dark) 100%);
+}
+
+/* Cabeçalho limpo da marca */
+.brand-header {
+  color: #ffffff;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 18px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.region-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.01em;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 160ms ease, transform 120ms ease;
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.brand-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  margin-bottom: 12px;
+  background: var(--brand-green);
+}
+
+.brand-name {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.brand-bio {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 34ch;
+  line-height: 1.45;
+}
+
+/* Conteúdo principal */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+}
+
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 13px 16px;
+  background: var(--bg-surface);
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 120ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.link-item:active {
+  transform: scale(0.985);
+}
+
+/* Destaque principal: WhatsApp */
+.link-item--primary {
+  background: var(--brand-emerald);
+  border-color: var(--brand-emerald);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 153, 77, 0.22);
+}
+
+.link-item--primary .link-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.link-item--primary .link-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.link-item--primary .link-chevron {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Destaque secundário: Seja Nosso Associado (borda sutil dourada) */
+.link-item--accent {
+  border-left: 4px solid var(--brand-gold);
+}
+
+.link-item--accent .link-icon {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #eaf3ec;
+  color: var(--brand-green);
+  flex-shrink: 0;
+}
+
+.link-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.link-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.link-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.link-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.link-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #93a397;
+  flex-shrink: 0;
+}
+
+.link-chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Rodapé */
+.footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.social-sep {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.copyright {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: #111b14;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 50;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Hover apenas em dispositivos com mouse */
+@media (hover: hover) {
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .link-item:hover {
+    background-color: #f7faf7;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  }
+
+  .link-item--primary:hover {
+    background: var(--brand-emerald-hover);
+    border-color: var(--brand-emerald-hover);
+  }
+
+  .social-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Adaptação elegante para tablets e desktop */
+@media (min-width: 540px) {
+  body {
+    background: #01330c;
+    padding: 28px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shell {
+    min-height: auto;
+    max-width: 440px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .brand-header {
+    padding: 18px 24px 18px;
+  }
+
+  .content {
+    padding: 14px 22px 24px;
+  }
+}
